@@ -1,0 +1,17 @@
+# Keep the build context to the source: dependencies and build output are produced inside the image.
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+next-env.d.ts
+*.log
+
+# Local env files never go into an image; runtime config comes from the container environment.
+.env
+.env.*
+
+.git
+.github
+Dockerfile
+.dockerignore

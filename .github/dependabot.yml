@@ -1,0 +1,39 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      # better-auth and its `auth` CLI are pinned to the same version everywhere, so they move together.
+      better-auth:
+        patterns: ["better-auth", "auth"]
+      # Next, its ESLint config and React move together; web-kit peers on the same set.
+      next-react:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
+      # The shared kit is released from nextshop-web-kit; bump it on its own so its changelog gets read.
+      web-kit:
+        patterns: ["@dmitra088/nextshop-web-kit"]
+      tooling:
+        dependency-type: development
+      runtime:
+        dependency-type: production
+    ignore:
+      # TypeScript 7 breaks typescript-eslint and `next build`; the zones run Node 24.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # eslint-config-next 16 targets ESLint 9.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
