@@ -13,9 +13,6 @@ updates:
       # Next, its ESLint config and React move together; web-kit peers on the same set.
       next-react:
         patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
-      # The shared kit is released from nextshop-web-kit; bump it on its own so its changelog gets read.
-      web-kit:
-        patterns: ["@dmitra088/nextshop-web-kit"]
       tooling:
         dependency-type: development
       runtime:
@@ -29,6 +26,9 @@ updates:
       # eslint-config-next 16 targets ESLint 9.
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
+      # The kits move with nextshop-infra's scripts/bump-kit.mjs after a release. Dependabot can't authenticate to
+      # GitHub Packages, and every run that looked them up failed (private_source_authentication_failure).
+      - dependency-name: "@dmitra088/*"
 
   - package-ecosystem: github-actions
     directory: /
