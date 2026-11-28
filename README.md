@@ -1,5 +1,12 @@
 # nextshop-account
 
+[![CI](https://github.com/dmitra088/nextshop-account/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitra088/nextshop-account/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
+> services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
+> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+
 The **account zone** of NextShop: the signed-in shopper's overview, orders, returns, wishlist, addresses and profile.
 It's one of four Next.js 16 [multi-zones](https://nextjs.org/docs/app/guides/multi-zones) behind a single origin; the
 gateway (Caddy) sends it every `/account` and `/account-static` request. Shared chrome, the mock catalog, the cookie
@@ -140,3 +147,7 @@ docker buildx build --platform linux/arm64 --secret id=npm_token,env=NODE_AUTH_T
   throws `Invalid URL`, a 500 on every protected path). `proxy.ts` resolves it against the request URL. Next then
   rewrites a same-host `Location` back to a relative one, so the browser still sees `/login?next=…`. Drop the wrapper
   once web-kit does this itself.
+
+## License
+
+[MIT](LICENSE) © 2026 Debjoy Mitra
