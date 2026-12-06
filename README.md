@@ -78,7 +78,7 @@ reads them through web-kit's `server/*` stores and writes them only from Server 
 
 ## Local development
 
-From the workspace root (nextshop-infra with the repos cloned beside it):
+From the workspace root (nextshop-infra, with this repo cloned inside it at `zones/account`):
 
 ```sh
 cp zones/account/.env.example zones/account/.env.local   # once
