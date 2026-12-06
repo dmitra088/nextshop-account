@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1
 
-# NextShop account zone. CI builds it for linux/arm64 (the t4g host) with the npm token as a BuildKit secret:
-#   docker buildx build --platform linux/arm64 --secret id=npm_token,env=NODE_AUTH_TOKEN --build-arg GIT_SHA=<sha> .
+# NextShop account zone. nextshop-infra's deploy-app.yml builds it for the deploy target's platform (linux/amd64 for
+# the Oracle VM, linux/arm64 on AWS). To build it locally, with the npm token as a BuildKit secret:
+#   docker buildx build --secret id=npm_token,env=NODE_AUTH_TOKEN --build-arg GIT_SHA=<sha> .
 # Runtime config (PUBLIC_URL, AUTH_INTERNAL_URL) comes from the environment when the container starts.
 
 FROM node:24-alpine AS deps

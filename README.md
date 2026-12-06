@@ -89,11 +89,11 @@ npm run dev -w zones/account                             # just this zone, on ht
 Browse through the gateway (`http://localhost:3000/account`): sign-in, `/api/auth` and the other zones only exist
 there. On `:3102` alone you get this zone's pages, the health route and its 404s.
 
-| Variable            | Local                   | Production                     |
-| ------------------- | ----------------------- | ------------------------------ |
-| `PUBLIC_URL`        | `http://localhost:3000` | `https://dXXXX.cloudfront.net` |
-| `AUTH_INTERNAL_URL` | `http://localhost:4000` | `http://auth-service:4000`     |
-| `GIT_SHA`           | `dev`                   | set from the image's build arg |
+| Variable            | Local                   | Production                                                                       |
+| ------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `PUBLIC_URL`        | `http://localhost:3000` | `https://140-245-254-0.sslip.io` (the VM; `https://dXXXX.cloudfront.net` on AWS) |
+| `AUTH_INTERNAL_URL` | `http://localhost:4000` | `http://auth-service:4000`                                                       |
+| `GIT_SHA`           | `dev`                   | set from the image's build arg                                                   |
 
 They're read at runtime by server code (never `NEXT_PUBLIC_*`) and validated with zod when the server starts
 (`instrumentation.ts`, `lib/env.ts`). Production requires both URLs; with a bad value every request, the health route
@@ -131,14 +131,15 @@ The `Dockerfile` builds Next's standalone output on `node:24-alpine` and runs it
 Node-based `HEALTHCHECK` against `/account-static/healthz`. The npm token for GitHub Packages is a BuildKit secret:
 
 ```sh
-docker buildx build --platform linux/arm64 --secret id=npm_token,env=NODE_AUTH_TOKEN --build-arg GIT_SHA=$(git rev-parse HEAD) .
+docker buildx build --secret id=npm_token,env=NODE_AUTH_TOKEN --build-arg GIT_SHA=$(git rev-parse HEAD) .
 ```
 
 - **`ci.yml`** runs lint, typecheck, test and build on pull requests.
 - **`deploy.yml`** runs on pushes to `main` when the repo variable `DEPLOY_ENABLED` is `true`. It calls
   `dmitra088/nextshop-infra/.github/workflows/deploy-app.yml@main` with `app: account` and
-  `health-path: /account-static/healthz`; that workflow builds and pushes the arm64 image to ECR, deploys it on the host
-  and checks the health route reports the new sha.
+  `health-path: /account-static/healthz`. Today that workflow deploys to the Oracle VM: it builds a linux/amd64 image
+  and streams it over SSH. On AWS it would push an arm64 image to ECR and roll it out with SSM. Either way it then
+  checks that the health route on the public URL reports the new sha.
 - **Dependabot** opens grouped updates monthly.
 
 ## Known issues
